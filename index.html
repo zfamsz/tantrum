@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Tantrum</title>
+    <script type="module" crossorigin src="./game.js"></script>
+    <link rel="modulepreload" crossorigin href="./i18n.js">
+    <link rel="stylesheet" crossorigin href="./game.css">
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <div class="titleRow">
+          <h1>🧱 Tantrum</h1>
+          <button id="langBtn" type="button" title="Bahasa / Language"><span data-lang="id">ID</span> | <span data-lang="en">EN</span></button>
+        </div>
+        <div class="meta">
+          <span id="puzzle-date">—</span>
+          <span id="score">0</span>
+          <span id="levelBadge">⭐ Level 1</span>
+          <span id="lines">0 baris</span>
+          <span id="streak">🔥 0</span>
+        </div>
+      </header>
+
+      <div class="mission" id="mission">🧱 <strong>Misi:</strong> susun balok yang jatuh jadi baris penuh — baris penuh hilang dan jadi poin. Target harian 1000 poin.</div>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <div id="playArea">
+        <div id="wrap">
+          <canvas id="game" width="300" height="600"></canvas>
+        </div>
+        <aside id="side">
+          <div class="sideBox">
+            <div class="sideLabel" id="hudNext">BERIKUTNYA</div>
+            <canvas id="nextCanvas" width="120" height="120"></canvas>
+          </div>
+          <div class="sideBox">
+            <div class="sideLabel" id="hudScore">SKOR</div>
+            <div class="sideVal" id="sideScore">0</div>
+          </div>
+          <div class="sideBox">
+            <div class="sideLabel" id="hudLevel">LEVEL</div>
+            <div class="sideVal" id="sideLevel">1</div>
+          </div>
+          <div class="sideBox">
+            <div class="sideLabel" id="hudLines">BARIS</div>
+            <div class="sideVal" id="sideLines">0</div>
+          </div>
+        </aside>
+
+        <div class="panel" id="startPanel">
+          <h1>🧱 Tantrum</h1>
+          <p id="startSub">Game Balok Jatuh Harian</p>
+          <p class="howto" id="startHowto"></p>
+          <p><span id="goalLabel">🎯 Target harian:</span> <b id="goalVal">1000</b> &nbsp;•&nbsp; <span id="streakLabel">🔥 Streak:</span> <b id="streakVal">0</b> <span id="daysLabel">hari</span></p>
+          <button class="bigbtn" id="startBtn">▶ KETUK UNTUK MULAI</button>
+          <div class="board" id="startBoard"></div>
+        </div>
+
+        <div class="panel" id="resultPanel">
+          <h2 id="resultTitle">GAME OVER</h2>
+          <p id="resultReason"></p>
+          <div class="stats" id="resultStats"></div>
+          <textarea id="resultCard" rows="4" readonly></textarea>
+          <button class="bigbtn" id="againBtn">↻ MAIN LAGI</button>
+          <button class="ghostbtn" id="copyBtn">📋 Copy Hasil</button>
+          <div id="leaderboard" class="leaderboard" hidden>
+            <h3 id="leaderboardTitle">🏆 Leaderboard hari ini</h3>
+            <ol id="leaderboard-list"></ol>
+          </div>
+          <div class="board" id="resultBoard"></div>
+        </div>
+
+        <div class="panel" id="pausePanel">
+          <h2 id="pauseTitle">⏸ Jeda</h2>
+          <button class="bigbtn" id="resumeBtn">▶ Lanjut</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="leftBtn" type="button" aria-label="Geser kiri">◀</button>
+        <button id="rightBtn" type="button" aria-label="Geser kanan">▶</button>
+        <button id="rotBtn" type="button" aria-label="Putar">⟳</button>
+        <button id="dropBtn" type="button" aria-label="Jatuh cepat">⤓</button>
+        <button id="pauseBtn" type="button" aria-label="Jeda">⏸</button>
+      </div>
+
+      <footer>
+        <p class="tiny" id="footerHowto">Cara main: geser balok dengan panah kiri/kanan atau tombol di layar, putar dengan panah atas, jatuhkan cepat dengan Spasi.</p>
+      </footer>
+    </main>
+  </body>
+</html>
